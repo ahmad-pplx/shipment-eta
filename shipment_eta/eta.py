@@ -17,11 +17,9 @@ def arrival_datetime(
     """
     if transit_hours < 0:
         raise ValueError("transit_hours must not be negative")
+    # Offsets are absolute, not modular: never wrap the difference into +/-12 h,
+    # or every date-line crossing lands a calendar day off.
     shift = utc_offset(destination) - utc_offset(origin)
-    if shift > 12:
-        shift -= 24
-    elif shift < -12:
-        shift += 24
     return departure_local + timedelta(hours=transit_hours + shift)
 
 

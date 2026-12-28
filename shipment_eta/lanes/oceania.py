@@ -46,10 +46,7 @@ def biosecurity_inspection_date(arrival: date, origin: str) -> date:
 
 
 def _hours_ahead(port: str, reference: str) -> float:
-    gap = utc_offset(port) - utc_offset(reference)
-    if abs(gap) > 12:
-        gap = gap - 24 if gap > 0 else gap + 24
-    return gap
+    return utc_offset(port) - utc_offset(reference)
 
 
 def arrival_notice_time(
