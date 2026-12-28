@@ -30,6 +30,14 @@ def test_notice_due_day_after_arrival_on_office_calendar():
     assert oc.notice_due_date(arrival, "AUSYD", "NZAKL") == date(2027, 1, 14)
 
 
+def test_arrival_notice_eastbound_dateline_crossing():
+    # 2027-01-17 22:00 at Long Beach (-8) is 2027-01-18 06:00 UTC,
+    # which is 2027-01-18 18:00 in Auckland (+12).
+    arrival = datetime(2027, 1, 17, 22, 0)
+    assert oc.arrival_notice_time(arrival, "USLGB", "NZAKL") == datetime(2027, 1, 18, 18, 0)
+    assert oc.notice_due_date(arrival, "USLGB", "NZAKL") == date(2027, 1, 19)
+
+
 def test_notice_rejects_unknown_office():
     with pytest.raises(ValueError):
         oc.arrival_notice_time(datetime(2027, 1, 12, 8, 0), "USLGB", "FJSUV")
