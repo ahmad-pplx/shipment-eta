@@ -57,8 +57,6 @@ def shipper_notice_date(arrival_at_destination: datetime, destination: str, ship
     if shipper_port not in SHIPPER_PORTS:
         raise ValueError(f"{shipper_port} is not a shipper port on this lane")
     lead = utc_offset(shipper_port) - utc_offset(destination)
-    if lead > 12:
-        lead -= 24
     return (arrival_at_destination + timedelta(hours=lead)).date()
 
 

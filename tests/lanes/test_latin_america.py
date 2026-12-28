@@ -28,6 +28,12 @@ def test_shipper_notice_date_coastal_leg():
     assert la.shipper_notice_date(arrival, "PECLL", "CLVAP") == date(2027, 1, 9)
 
 
+def test_shipper_notice_date_shanghai_eastbound_date_line():
+    # Manzanillo 22 January 18:00 is 23 January 00:00 UTC, or 08:00 in Shanghai.
+    arrival = datetime(2027, 1, 22, 18, 0)
+    assert la.shipper_notice_date(arrival, "MXZLO", "CNSHA") == date(2027, 1, 23)
+
+
 def test_cold_chain_review():
     assert la.cold_chain_review_needed(721, perishable=True)
     assert not la.cold_chain_review_needed(721, perishable=False)
