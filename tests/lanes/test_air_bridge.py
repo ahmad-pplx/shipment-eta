@@ -26,6 +26,11 @@ def test_delivery_promise_rolls_after_cutoff():
     assert ab.delivery_promise_date(datetime(2027, 1, 5, 21, 0), "USANC", "USCHI") == date(2027, 1, 7)
 
 
+def test_delivery_promise_shanghai_to_chicago_crosses_date_line():
+    # Available at 23:00 Chicago time on 5 January, so the after-cutoff promise is 6 January.
+    assert ab.delivery_promise_date(datetime(2027, 1, 5, 10, 0), "CNSHA", "USCHI") == date(2027, 1, 6)
+
+
 def test_chargeable_weight_uses_volume_when_greater():
     assert ab.chargeable_weight_kg(40, 120, 80, 60) == 96.0
     assert ab.chargeable_weight_kg(120.2, 120, 80, 60) == 120.5
