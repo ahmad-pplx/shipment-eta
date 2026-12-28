@@ -38,3 +38,8 @@ def test_rotation_legs():
         ("FJSUV", "WSAPW", 62),
         ("WSAPW", "TOTBU", 50),
     ]
+
+
+def test_apia_to_pago_pago_eastbound_dateline_issue_33():
+    # Issue #33: Apia (UTC+13) 08:00 Wed 6 Jan + 9 h berths Pago Pago (UTC-11) 17:00 Tue 5 Jan
+    assert pi.island_arrival_date(datetime(2027, 1, 6, 8, 0), "WSAPW", "ASPPG") == date(2027, 1, 5)
