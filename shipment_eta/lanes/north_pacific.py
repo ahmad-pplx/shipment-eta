@@ -57,7 +57,7 @@ def berth_window_date(
     a calendar date at the discharge port.
     """
     _check_pair(origin, destination)
-    zone = math.remainder(utc_offset(destination) - utc_offset(origin), 24)
+    zone = utc_offset(destination) - utc_offset(origin)
     hours = transit_hours + BERTH_WAIT_HOURS[destination]
     return (departure_local + timedelta(hours=hours + zone)).date()
 
@@ -72,8 +72,6 @@ def calendar_days_on_schedule(
     """
     _check_pair(origin, destination)
     offset = utc_offset(destination) - utc_offset(origin)
-    if not -12 <= offset <= 12:
-        offset -= math.copysign(24, offset)
     arrival = departure_local + timedelta(hours=transit_hours + offset)
     return (arrival.date() - departure_local.date()).days
 
