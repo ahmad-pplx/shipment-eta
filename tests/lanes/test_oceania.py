@@ -33,3 +33,10 @@ def test_notice_due_day_after_arrival_on_office_calendar():
 def test_notice_rejects_unknown_office():
     with pytest.raises(ValueError):
         oc.arrival_notice_time(datetime(2027, 1, 12, 8, 0), "USLGB", "FJSUV")
+
+
+def test_eastbound_date_line_notice_uses_unwrapped_offset():
+    # Auckland (+12) to Long Beach (-8) crosses the date line eastbound.
+    arrival = datetime(2027, 1, 12, 8, 0)
+    assert oc.arrival_notice_time(arrival, "USLGB", "NZAKL") == datetime(2027, 1, 13, 4, 0)
+    assert oc.notice_due_date(arrival, "USLGB", "NZAKL") == date(2027, 1, 14)

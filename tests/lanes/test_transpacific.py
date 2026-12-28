@@ -16,6 +16,13 @@ def test_pickup_ready_date_hawaii_leg():
     assert tp.pickup_ready_date(departure, "USHNL", "USOAK", 110) == date(2027, 1, 11)
 
 
+def test_pickup_ready_date_eastbound_date_line_crossing():
+    # Busan 5 January 12:00 + 264 hours at sea + 60 hours dwell,
+    # with the unwrapped Busan (+9) to Los Angeles (-8) shift of -17 hours.
+    departure = datetime(2027, 1, 5, 12, 0)
+    assert tp.pickup_ready_date(departure, "KRPUS", "USLAX", 264) == date(2027, 1, 18)
+
+
 def test_pickup_ready_date_moves_off_sunday():
     # Would be ready Sunday 10 January; gates reopen Monday
     departure = datetime(2027, 1, 5, 9, 0)
