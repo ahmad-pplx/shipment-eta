@@ -21,9 +21,20 @@ def test_berth_window_dutch_harbor_to_anchorage():
     assert np_lane.berth_window_date(departure, "USDUT", "USANC", 60) == date(2027, 1, 8)
 
 
+def test_berth_window_eastbound_date_line_crossing():
+    # 150 hours at sea plus 12 at anchor arrives Monday 11 January at 16:00 local.
+    departure = datetime(2027, 1, 5, 16, 0)
+    assert np_lane.berth_window_date(departure, "JPYOK", "USDUT", 150) == date(2027, 1, 11)
+
+
 def test_calendar_days_vladivostok_to_yokohama():
     departure = datetime(2027, 1, 5, 22, 0)
     assert np_lane.calendar_days_on_schedule(departure, "RUVVO", "JPYOK", 40) == 2
+
+
+def test_calendar_days_eastbound_date_line_crossing():
+    departure = datetime(2027, 1, 5, 16, 0)
+    assert np_lane.calendar_days_on_schedule(departure, "JPYOK", "USDUT", 150) == 6
 
 
 def test_days_at_sea_rounds_up():
