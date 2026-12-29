@@ -37,3 +37,9 @@ def test_cold_chain_review():
 def test_notice_rejects_unknown_shipper_port():
     with pytest.raises(ValueError):
         la.shipper_notice_date(datetime(2027, 1, 8, 9, 0), "PECLL", "NLRTM")
+
+
+def test_shipper_notice_date_eastbound_across_date_line():
+    # Berths Manzanillo 22 January 18:00, which is 23 January 08:00 in Shanghai
+    arrival = datetime(2027, 1, 22, 18, 0)
+    assert la.shipper_notice_date(arrival, "MXZLO", "CNSHA") == date(2027, 1, 23)

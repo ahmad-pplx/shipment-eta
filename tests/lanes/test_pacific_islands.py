@@ -38,3 +38,9 @@ def test_rotation_legs():
         ("FJSUV", "WSAPW", 62),
         ("WSAPW", "TOTBU", 50),
     ]
+
+
+def test_island_arrival_date_apia_to_pago_pago_across_date_line():
+    # Issue 33: sails Wednesday 08:00 in Apia, alongside Tuesday 17:00 in Pago Pago
+    departure = datetime(2027, 1, 6, 8, 0)
+    assert pi.island_arrival_date(departure, "WSAPW", "ASPPG") == date(2027, 1, 5)

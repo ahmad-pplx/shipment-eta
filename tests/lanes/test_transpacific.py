@@ -35,3 +35,9 @@ def test_demurrage_after_free_days():
 def test_unknown_discharge_port_rejected():
     with pytest.raises(ValueError):
         tp.pickup_ready_date(datetime(2027, 1, 5, 9, 0), "CNSHA", "USNYC", 300)
+
+
+def test_pickup_ready_date_eastbound_across_date_line():
+    # Issue 36: Busan is 17 hours ahead of Los Angeles; released Monday 18 January
+    departure = datetime(2027, 1, 5, 12, 0)
+    assert tp.pickup_ready_date(departure, "KRPUS", "USLAX", 264) == date(2027, 1, 18)

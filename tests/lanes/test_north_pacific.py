@@ -33,3 +33,15 @@ def test_days_at_sea_rounds_up():
 def test_rejects_pair_outside_the_string():
     with pytest.raises(ValueError):
         np_lane.berth_window_date(datetime(2027, 1, 5, 8, 0), "USANC", "KRPUS", 100)
+
+
+def test_berth_window_eastbound_across_date_line():
+    # Issue 46: alongside Monday 16:00 Dutch Harbor time
+    departure = datetime(2027, 1, 5, 16, 0)
+    assert np_lane.berth_window_date(departure, "JPYOK", "USDUT", 150) == date(2027, 1, 11)
+
+
+def test_calendar_days_eastbound_across_date_line():
+    # Sails 5 January Yokohama time, arrives 11 January Dutch Harbor time
+    departure = datetime(2027, 1, 5, 16, 0)
+    assert np_lane.calendar_days_on_schedule(departure, "JPYOK", "USDUT", 150) == 6
