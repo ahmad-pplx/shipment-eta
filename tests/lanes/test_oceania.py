@@ -25,6 +25,11 @@ def test_arrival_notice_sydney_in_auckland_time():
     assert oc.arrival_notice_time(arrival, "AUSYD", "NZAKL") == datetime(2027, 1, 13, 1, 30)
 
 
+def test_arrival_notice_eastbound_date_line_crossing():
+    arrival = datetime(2027, 1, 12, 8, 0)
+    assert oc.arrival_notice_time(arrival, "USLGB", "NZAKL") == datetime(2027, 1, 13, 4, 0)
+
+
 def test_notice_due_day_after_arrival_on_office_calendar():
     arrival = datetime(2027, 1, 12, 23, 30)
     assert oc.notice_due_date(arrival, "AUSYD", "NZAKL") == date(2027, 1, 14)
