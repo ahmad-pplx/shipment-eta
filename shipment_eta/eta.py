@@ -17,11 +17,10 @@ def arrival_datetime(
     """
     if transit_hours < 0:
         raise ValueError("transit_hours must not be negative")
+    # The offsets are absolute, so their difference is the real clock shift.
+    # Do not wrap it into +/-12 hours: that adds a day on eastbound date-line
+    # crossings and removes one on westbound ones (issue #42).
     shift = utc_offset(destination) - utc_offset(origin)
-    if shift > 12:
-        shift -= 24
-    elif shift < -12:
-        shift += 24
     return departure_local + timedelta(hours=transit_hours + shift)
 
 

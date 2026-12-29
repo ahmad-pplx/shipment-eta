@@ -15,6 +15,12 @@ def test_flight_arrival_anchorage_to_chicago():
     assert ab.flight_arrival_local(departure, "USANC", "USCHI") == datetime(2027, 1, 6, 0, 30)
 
 
+def test_delivery_promise_shanghai_to_chicago_crosses_date_line_eastbound():
+    # Tendered 10:00 Shanghai time: 27 elapsed hours puts availability at
+    # 23:00 Chicago time on 5 January (05:00 UTC on 6 January).
+    assert ab.delivery_promise_date(datetime(2027, 1, 5, 10, 0), "CNSHA", "USCHI") == date(2027, 1, 6)
+
+
 def test_delivery_promise_anchorage_to_chicago():
     # Tendered 06:00 Anchorage time, available 00:30 next day in Chicago
     assert ab.delivery_promise_date(datetime(2027, 1, 5, 6, 0), "USANC", "USCHI") == date(2027, 1, 6)

@@ -43,7 +43,7 @@ def flight_arrival_local(departure_local: datetime, origin: str, destination: st
 
 
 def _clock_gap(origin: str, destination: str) -> float:
-    return utc_offset(destination) % 24 - utc_offset(origin) % 24
+    return utc_offset(destination) - utc_offset(origin)
 
 
 def delivery_promise_date(tendered_local: datetime, origin: str, destination: str) -> date:
