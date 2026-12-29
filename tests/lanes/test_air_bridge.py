@@ -39,3 +39,8 @@ def test_customs_release_same_day_and_next_working_day():
 def test_unknown_sector_is_rejected():
     with pytest.raises(ValueError):
         ab.block_hours("USCHI", "CNSHA")
+
+
+def test_delivery_promise_shanghai_to_chicago_across_date_line():
+    # Tendered 10:00 Shanghai time, available 23:00 the same date in Chicago (#48)
+    assert ab.delivery_promise_date(datetime(2027, 1, 5, 10, 0), "CNSHA", "USCHI") == date(2027, 1, 6)
