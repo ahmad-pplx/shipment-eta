@@ -30,6 +30,12 @@ def test_notice_due_day_after_arrival_on_office_calendar():
     assert oc.notice_due_date(arrival, "AUSYD", "NZAKL") == date(2027, 1, 14)
 
 
+def test_eastbound_long_beach_arrival_notice_in_auckland_time():
+    arrival = datetime(2027, 1, 19, 8, 0)
+    assert oc.arrival_notice_time(arrival, "USLGB", "NZAKL") == datetime(2027, 1, 20, 4, 0)
+    assert oc.notice_due_date(arrival, "USLGB", "NZAKL") == date(2027, 1, 21)
+
+
 def test_notice_rejects_unknown_office():
     with pytest.raises(ValueError):
         oc.arrival_notice_time(datetime(2027, 1, 12, 8, 0), "USLGB", "FJSUV")

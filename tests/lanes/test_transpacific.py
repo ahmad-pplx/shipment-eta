@@ -22,6 +22,12 @@ def test_pickup_ready_date_moves_off_sunday():
     assert tp.pickup_ready_date(departure, "USHNL", "USOAK", 82) == date(2027, 1, 11)
 
 
+def test_pickup_ready_date_busan_eastbound_date_line():
+    # 264 hours at sea plus 60 hours dwell lands at 07:00 on 18 January in LA.
+    departure = datetime(2027, 1, 5, 12, 0)
+    assert tp.pickup_ready_date(departure, "KRPUS", "USLAX", 264) == date(2027, 1, 18)
+
+
 def test_rail_ramp_eta_in_chicago_time():
     berthed = datetime(2027, 1, 19, 6, 0)
     assert tp.rail_ramp_eta(berthed, "USLAX") == datetime(2027, 1, 26, 20, 0)
