@@ -17,11 +17,9 @@ def arrival_datetime(
     """
     if transit_hours < 0:
         raise ValueError("transit_hours must not be negative")
+    # Never wrap the difference into +/-12 h: a route across the date line
+    # (e.g. Shanghai +8 to Los Angeles -8) really shifts the clock by 16 h.
     shift = utc_offset(destination) - utc_offset(origin)
-    if shift > 12:
-        shift -= 24
-    elif shift < -12:
-        shift += 24
     return departure_local + timedelta(hours=transit_hours + shift)
 
 

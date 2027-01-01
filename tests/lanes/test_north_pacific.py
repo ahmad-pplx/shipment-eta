@@ -26,6 +26,20 @@ def test_calendar_days_vladivostok_to_yokohama():
     assert np_lane.calendar_days_on_schedule(departure, "RUVVO", "JPYOK", 40) == 2
 
 
+def test_berth_window_yokohama_to_dutch_harbor_crossing_date_line():
+    # 2027-01-05 16:00 at UTC+9 is 07:00 UTC; 162 hours later is
+    # 2027-01-11 16:00 at Dutch Harbor (UTC-9).
+    departure = datetime(2027, 1, 5, 16, 0)
+    assert np_lane.berth_window_date(departure, "JPYOK", "USDUT", 150) == date(2027, 1, 11)
+
+
+def test_calendar_days_yokohama_to_dutch_harbor_crossing_date_line():
+    # Sea arrival is 2027-01-11 04:00 at Dutch Harbor, six calendar days
+    # after the January 5 sailing date at Yokohama.
+    departure = datetime(2027, 1, 5, 16, 0)
+    assert np_lane.calendar_days_on_schedule(departure, "JPYOK", "USDUT", 150) == 6
+
+
 def test_days_at_sea_rounds_up():
     assert np_lane.days_at_sea(150) == 7
 

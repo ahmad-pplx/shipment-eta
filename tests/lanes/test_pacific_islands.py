@@ -38,3 +38,9 @@ def test_rotation_legs():
         ("FJSUV", "WSAPW", 62),
         ("WSAPW", "TOTBU", 50),
     ]
+
+
+def test_apia_to_pago_pago_eastbound_date_line():
+    # Regression for #33: Apia (+13) 6 Jan 08:00 is 5 Jan 19:00 UTC; 9 hours
+    # later the feeder is alongside at Pago Pago (-11) on 5 Jan at 17:00.
+    assert pi.island_arrival_date(datetime(2027, 1, 6, 8, 0), "WSAPW", "ASPPG") == date(2027, 1, 5)

@@ -54,7 +54,7 @@ def pickup_ready_date(
     """
     _check_pair(origin, destination)
     hours = transit_hours + TERMINAL_DWELL_HOURS[destination]
-    shift = ((utc_offset(destination) - utc_offset(origin) + 12) % 24) - 12
+    shift = utc_offset(destination) - utc_offset(origin)
     ready = departure_local + timedelta(hours=hours + shift)
     if ready.weekday() == 6:
         ready += timedelta(days=1)
