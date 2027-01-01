@@ -20,6 +20,12 @@ def test_delivery_promise_anchorage_to_chicago():
     assert ab.delivery_promise_date(datetime(2027, 1, 5, 6, 0), "USANC", "USCHI") == date(2027, 1, 6)
 
 
+def test_delivery_promise_shanghai_to_chicago_crosses_date_line():
+    # Tendered 10:00 Shanghai (02:00 UTC); available 23:00 Chicago time
+    # (05:00 UTC on 6 January), so the next-day promise is 6 January.
+    assert ab.delivery_promise_date(datetime(2027, 1, 5, 10, 0), "CNSHA", "USCHI") == date(2027, 1, 6)
+
+
 def test_delivery_promise_rolls_after_cutoff():
     # Tendered 20:00 Anchorage time, available 14:30 next day; one hour later rolls a day
     assert ab.delivery_promise_date(datetime(2027, 1, 5, 20, 0), "USANC", "USCHI") == date(2027, 1, 6)
