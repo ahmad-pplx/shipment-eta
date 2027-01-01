@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from shipment_eta.eta import arrival_date
+from shipment_eta.eta import arrival_date, arrival_datetime
 
 
 def test_same_zone_short_haul():
@@ -31,3 +31,10 @@ def test_eastbound_dateline_crossing():
     # Shanghai to Los Angeles, 14 days at sea
     departure = datetime(2027, 1, 5, 18, 0)
     assert arrival_date(departure, "CNSHA", "USLAX", 336) == date(2027, 1, 19)
+
+
+def test_eastbound_dateline_crossing_offsets_more_than_12h_apart():
+    # Regression for #42: Yokohama (+9) to Vancouver (-8) is a 17 h clock shift;
+    # wrapping it to +7 h put the arrival a day late. 12 days at sea.
+    departure = datetime(2027, 1, 5, 20, 0)
+    assert arrival_datetime(departure, "JPYOK", "CAVAN", 288) == datetime(2027, 1, 17, 3, 0)
