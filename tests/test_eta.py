@@ -31,3 +31,10 @@ def test_eastbound_dateline_crossing():
     # Shanghai to Los Angeles, 14 days at sea
     departure = datetime(2027, 1, 5, 18, 0)
     assert arrival_date(departure, "CNSHA", "USLAX", 336) == date(2027, 1, 19)
+
+
+def test_eastbound_dateline_crossing_arrives_evening_before():
+    # Regression for #42: Yokohama to Honolulu, 9 days at sea. 10:00 JST on 5 Jan
+    # is 01:00 UTC; +216 h is 01:00 UTC on 14 Jan, 15:00 on 13 Jan in Honolulu.
+    departure = datetime(2027, 1, 5, 10, 0)
+    assert arrival_date(departure, "JPYOK", "USHNL", 216) == date(2027, 1, 13)

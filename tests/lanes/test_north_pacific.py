@@ -26,6 +26,17 @@ def test_calendar_days_vladivostok_to_yokohama():
     assert np_lane.calendar_days_on_schedule(departure, "RUVVO", "JPYOK", 40) == 2
 
 
+def test_berth_window_date_across_date_line():
+    # 150 hours at sea plus 12 hours at anchor: alongside 11 January at 16:00.
+    departure = datetime(2027, 1, 5, 16, 0)
+    assert np_lane.berth_window_date(departure, "JPYOK", "USDUT", 150) == date(2027, 1, 11)
+
+
+def test_calendar_days_on_schedule_across_date_line():
+    departure = datetime(2027, 1, 5, 16, 0)
+    assert np_lane.calendar_days_on_schedule(departure, "JPYOK", "USDUT", 150) == 6
+
+
 def test_days_at_sea_rounds_up():
     assert np_lane.days_at_sea(150) == 7
 

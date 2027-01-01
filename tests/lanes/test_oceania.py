@@ -33,3 +33,11 @@ def test_notice_due_day_after_arrival_on_office_calendar():
 def test_notice_rejects_unknown_office():
     with pytest.raises(ValueError):
         oc.arrival_notice_time(datetime(2027, 1, 12, 8, 0), "USLGB", "FJSUV")
+
+
+def test_arrival_notice_eastbound_date_line_crossing():
+    arrival = datetime(2027, 1, 12, 23, 30)
+    # Long Beach is UTC-8, so arrival is 2027-01-13 07:30 UTC;
+    # Auckland is UTC+12, making the office-local arrival 2027-01-13 19:30.
+    assert oc.arrival_notice_time(arrival, "USLGB", "NZAKL") == datetime(2027, 1, 13, 19, 30)
+    assert oc.notice_due_date(arrival, "USLGB", "NZAKL") == date(2027, 1, 14)

@@ -38,3 +38,10 @@ def test_rotation_legs():
         ("FJSUV", "WSAPW", 62),
         ("WSAPW", "TOTBU", 50),
     ]
+
+
+def test_apia_to_pago_pago_crosses_date_line():
+    # Regression for #33 (fixed by the #42 change in eta.py): sails Apia Wed 08:00,
+    # 9 hours at sea; Pago Pago is 24 hours behind, so alongside Tue 5 Jan 17:00.
+    departure = datetime(2027, 1, 6, 8, 0)
+    assert pi.island_arrival_date(departure, "WSAPW", "ASPPG") == date(2027, 1, 5)
